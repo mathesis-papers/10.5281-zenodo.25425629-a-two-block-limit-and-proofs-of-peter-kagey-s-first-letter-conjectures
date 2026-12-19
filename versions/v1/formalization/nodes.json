@@ -1,0 +1,274 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:kagey-2021-first-letter-expectation-conjectures-5-1-5-2:1:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "0aacdc2f6f60bee6af4900526992a3611b700d32",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/0aacdc2f6f60bee6af4900526992a3611b700d32/D5/S1/Words/Permutations/KageyMajorIndexFirstLetter.lean"
+      },
+      "lineage": "collected:kagey-2021-first-letter-expectation-conjectures-5-1-5-2:s1",
+      "macros": {
+        "\\BetaDist": "\\operatorname{Beta}",
+        "\\Des": "\\operatorname{Des}",
+        "\\E": "\\mathbb{E}",
+        "\\Prob": "\\mathbb{P}",
+        "\\inv": "\\operatorname{inv}",
+        "\\maj": "\\operatorname{maj}",
+        "\\one": "\\mathbf{1}"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "kagey-2021-first-letter-expectation-conjectures-5-1-5-2",
+      "scope": "in_scope",
+      "statement": "For $0\\le k<n$, the mean first letter at inversion number $k$ is\n$M(n+1,k)/M(n,k)$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "A two-block limit and proofs of Peter Kagey's first-letter conjectures",
+      "toolchain": null,
+      "version": 1,
+      "work": "kagey-2021-first-letter-expectation-conjectures-5-1-5-2"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:kagey-2021-first-letter-expectation-conjectures-5-1-5-2:1:s2",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "0aacdc2f6f60bee6af4900526992a3611b700d32",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/0aacdc2f6f60bee6af4900526992a3611b700d32/D5/S1/Words/Permutations/KageyMajorIndexFirstLetter.lean"
+      },
+      "lineage": "collected:kagey-2021-first-letter-expectation-conjectures-5-1-5-2:s2",
+      "macros": {
+        "\\BetaDist": "\\operatorname{Beta}",
+        "\\Des": "\\operatorname{Des}",
+        "\\E": "\\mathbb{E}",
+        "\\Prob": "\\mathbb{P}",
+        "\\inv": "\\operatorname{inv}",
+        "\\maj": "\\operatorname{maj}",
+        "\\one": "\\mathbf{1}"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "kagey-2021-first-letter-expectation-conjectures-5-1-5-2",
+      "scope": "in_scope",
+      "statement": "For any nonempty inversion class in $S_n$ and $1\\le j\\le n$,\n\\[\n\\Prob(\\pi(1)=j\\mid\\inv(\\pi)=k)=\\frac{M(n-1,k-j+1)}{M(n,k)}.\n\\]\nAt fixed $k>0$, $\\E[\\pi(1)\\mid\\inv(\\pi)=k]=1+k/n+O_k(n^{-2})$.\nMore generally, for fixed $0\\le t\\le k$ the probability of $\\pi(1)=t+1$\nis asymptotic to $k!/(k-t)!\\,n^{-t}$ as $n\\to\\infty$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "A two-block limit and proofs of Peter Kagey's first-letter conjectures",
+      "toolchain": null,
+      "version": 1,
+      "work": "kagey-2021-first-letter-expectation-conjectures-5-1-5-2"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s3",
+      "contributor": null,
+      "identity": "collected:kagey-2021-first-letter-expectation-conjectures-5-1-5-2:1:s3",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "0aacdc2f6f60bee6af4900526992a3611b700d32",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/0aacdc2f6f60bee6af4900526992a3611b700d32/D5/S1/Words/Permutations/KageyMajorIndexFirstLetter.lean"
+      },
+      "lineage": "collected:kagey-2021-first-letter-expectation-conjectures-5-1-5-2:s3",
+      "macros": {
+        "\\BetaDist": "\\operatorname{Beta}",
+        "\\Des": "\\operatorname{Des}",
+        "\\E": "\\mathbb{E}",
+        "\\Prob": "\\mathbb{P}",
+        "\\inv": "\\operatorname{inv}",
+        "\\maj": "\\operatorname{maj}",
+        "\\one": "\\mathbf{1}"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "kagey-2021-first-letter-expectation-conjectures-5-1-5-2",
+      "scope": "in_scope",
+      "statement": "For each $k>0$ there are monic $P_k,Q_k\\in\\mathbb Z[X]$ of degrees $k+1,k$,\nrespectively, such that, for every $n\\ge k$ with $C_k(n)>0$,\n\\[\n\\E[\\pi(1)\\mid\\maj(\\pi)=k]=\\frac{P_k(n)}{(k+1)Q_k(n)},\\qquad\nQ_k(n)=k!M(n,k).\n\\]",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "A two-block limit and proofs of Peter Kagey's first-letter conjectures",
+      "toolchain": null,
+      "version": 1,
+      "work": "kagey-2021-first-letter-expectation-conjectures-5-1-5-2"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s4",
+      "contributor": null,
+      "identity": "collected:kagey-2021-first-letter-expectation-conjectures-5-1-5-2:1:s4",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "0aacdc2f6f60bee6af4900526992a3611b700d32",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/0aacdc2f6f60bee6af4900526992a3611b700d32/D5/S1/Words/Permutations/KageyMajorIndexFirstLetter.lean"
+      },
+      "lineage": "collected:kagey-2021-first-letter-expectation-conjectures-5-1-5-2:s4",
+      "macros": {
+        "\\BetaDist": "\\operatorname{Beta}",
+        "\\Des": "\\operatorname{Des}",
+        "\\E": "\\mathbb{E}",
+        "\\Prob": "\\mathbb{P}",
+        "\\inv": "\\operatorname{inv}",
+        "\\maj": "\\operatorname{maj}",
+        "\\one": "\\mathbf{1}"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "kagey-2021-first-letter-expectation-conjectures-5-1-5-2",
+      "scope": "in_scope",
+      "statement": "At fixed $k>0$, as $n\\to\\infty$ the first letter divided by $n$ converges\nin distribution to $\\BetaDist(1,k)$, whose survival function on $[0,1]$ is\n$(1-x)^k$. The survival probabilities differ from this function by\n$O_k(n^{-1})$ uniformly on $[0,1]$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "A two-block limit and proofs of Peter Kagey's first-letter conjectures",
+      "toolchain": null,
+      "version": 1,
+      "work": "kagey-2021-first-letter-expectation-conjectures-5-1-5-2"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s5",
+      "contributor": null,
+      "identity": "collected:kagey-2021-first-letter-expectation-conjectures-5-1-5-2:1:s5",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "0aacdc2f6f60bee6af4900526992a3611b700d32",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/0aacdc2f6f60bee6af4900526992a3611b700d32/D5/S1/Words/Permutations/KageyMajorIndexFirstLetter.lean"
+      },
+      "lineage": "collected:kagey-2021-first-letter-expectation-conjectures-5-1-5-2:s5",
+      "macros": {
+        "\\BetaDist": "\\operatorname{Beta}",
+        "\\Des": "\\operatorname{Des}",
+        "\\E": "\\mathbb{E}",
+        "\\Prob": "\\mathbb{P}",
+        "\\inv": "\\operatorname{inv}",
+        "\\maj": "\\operatorname{maj}",
+        "\\one": "\\mathbf{1}"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "kagey-2021-first-letter-expectation-conjectures-5-1-5-2",
+      "scope": "in_scope",
+      "statement": "Put $N=\\binom nk$. Then\n\\[\n \\delta_{n,k}=1-\\frac{N-1}{\\max\\{N,M(n,k)\\}},\\qquad\n \\Prob(\\Des(\\pi)=\\{k\\}\\mid\\maj(\\pi)=k)=\\frac{N-1}{M(n,k)}.\n\\]\nFor $k/\\sqrt n\\to c\\in[0,\\infty]$ these quantities tend respectively\nto $1-e^{-c^2}$ and $e^{-c^2}$, with $e^{-\\infty}=0$.\nFor fixed $k=1,2$ the distance is $1/N$, and for fixed $k\\ge3$ it is\n$k(k-2)/n+O_k(n^{-2})$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "A two-block limit and proofs of Peter Kagey's first-letter conjectures",
+      "toolchain": null,
+      "version": 1,
+      "work": "kagey-2021-first-letter-expectation-conjectures-5-1-5-2"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s6",
+      "contributor": null,
+      "identity": "collected:kagey-2021-first-letter-expectation-conjectures-5-1-5-2:1:s6",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "0aacdc2f6f60bee6af4900526992a3611b700d32",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/0aacdc2f6f60bee6af4900526992a3611b700d32/D5/S1/Words/Permutations/KageyMajorIndexFirstLetter.lean"
+      },
+      "lineage": "collected:kagey-2021-first-letter-expectation-conjectures-5-1-5-2:s6",
+      "macros": {
+        "\\BetaDist": "\\operatorname{Beta}",
+        "\\Des": "\\operatorname{Des}",
+        "\\E": "\\mathbb{E}",
+        "\\Prob": "\\mathbb{P}",
+        "\\inv": "\\operatorname{inv}",
+        "\\maj": "\\operatorname{maj}",
+        "\\one": "\\mathbf{1}"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "kagey-2021-first-letter-expectation-conjectures-5-1-5-2",
+      "scope": "in_scope",
+      "statement": "Write $Q_k(X)=k!M(X,k)$ for the polynomial of\n\\eqref{eq:mahonian-polynomial}, including $Q_0=1$.\nFor each $m\\ge0$, $[X^{k-m}]Q_k(X)$ is a polynomial in $k$ for $k\\ge m$,\nof degree $2m$ with leading coefficient $1/(2^m m!)$.\nThis proves the diagonal conjecture for Kagey's related coefficient\ntriangle in OEIS A342645 \\cite{oeis342645}.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "A two-block limit and proofs of Peter Kagey's first-letter conjectures",
+      "toolchain": null,
+      "version": 1,
+      "work": "kagey-2021-first-letter-expectation-conjectures-5-1-5-2"
+    }
+  ]
+}

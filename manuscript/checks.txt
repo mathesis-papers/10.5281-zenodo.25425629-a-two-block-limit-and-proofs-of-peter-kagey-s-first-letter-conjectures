@@ -1,0 +1,8 @@
+Shifted descent sets: 127 cases for initial lengths 1 through 7.
+Two-block distances: 28 exact comparisons for 1 <= k < n <= 8.
+Inversion numerator: 36 pairs with 0 <= k < n <= 8.
+Major-index tail: 240 triples with 1 <= k <= n <= 8, 0 <= a <= n.
+Example polynomials: 18 evaluations for 1 <= k <= 4.
+Inversion first-letter counts: 582 pairs of statistics and letters across 1 <= n <= 8.
+Singleton descent sets: 28 pairs with 1 <= k < n <= 8.
+Mahonian diagonals: 16 polynomial evaluations for 0 <= m <= 3.

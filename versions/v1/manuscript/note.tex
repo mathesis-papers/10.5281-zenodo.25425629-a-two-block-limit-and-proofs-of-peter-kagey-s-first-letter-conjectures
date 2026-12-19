@@ -1,0 +1,398 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={A two-block limit and proofs of Peter Kagey's first-letter conjectures},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Permutation statistics; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Des}{\operatorname{Des}}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\maj}{\operatorname{maj}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\one}{\mathbf{1}}
+\DeclareMathOperator{\BetaDist}{Beta}
+
+\title{A two-block limit and proofs of\\Peter Kagey's first-letter conjectures}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore;\\\small ChronoAI Pte Ltd, Singapore}
+\date{19 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+By deleting a letter and counting increasing blocks, we prove Peter Kagey's
+Conjectures 5.1 and 5.2 (arXiv:2112.05281v1, 2021, \S5.2, p.~20)
+on the mean first letter at fixed inversion number or major index,
+whenever the conditioning class is nonempty.
+At fixed positive major index $k$, the scaled first letter tends to
+a $\BetaDist(1,k)$ law. For the whole permutation we give a sharp
+comparison with a uniform $k$-subset followed by its complement,
+each in increasing order. If $1\le k<n$ and $k/\sqrt n\to c$,
+the total variation distance tends to $1-e^{-c^2}$, with limit one
+for $c=\infty$. We also prove Kagey's conjectures on the diagonals
+of the Mahonian coefficient triangle.
+\end{abstract}
+
+How much does the first letter tell us about a permutation?
+For fixed inversion number it tends to one in probability.
+For fixed positive major index it is typically of order $n$.
+We derive both laws from the counts underlying Kagey's mean formulas
+\cite{kagey} and determine when a single descent accounts for almost
+the entire major-index class.
+
+For a permutation $\pi$ in $S_n$, the symmetric group on $[n]=\{1,\dots,n\}$, let $\inv(\pi)$ count pairs
+$i<j$ with $\pi(i)>\pi(j)$, let $\Des(\pi)$ be the set of positions
+$i<n$ with $\pi(i)>\pi(i+1)$, and put $\maj(\pi)=\sum_{i\in\Des(\pi)}i$.
+Write $M(n,k)$ for the number of permutations with $k$ inversions, taking
+$M(n,k)=0$ for $k<0$ and allowing the empty permutation at $n=0$.
+Expectations and probabilities use the uniform distribution on the
+specified nonempty class. The classical Mahonian equidistribution identifies
+$M(n,k)$ with the count at major index $k$ \cite[Prop.~1.4.6]{stanley}; it
+does not identify the joint distributions with $\pi(1)$. Conger
+\cite{conger} studies the first letter jointly with the \emph{number} of
+descents; here it is their position sum that is fixed.
+
+Several earlier formulas give access to these means.
+The first draw of the finite $q$-shuffle \cite[Definition 3.3 and
+Corollary 3.6]{go} gives the inversion weights used below.
+Equivalently, inverting the permutation preserves inversions and
+turns the position of 1 into the first letter. Thus the Mallows
+mean of Boehmer, Faliszewski and Kraiczy \cite[Proposition 3.6]{bfk}
+gives the first-letter generating polynomial on multiplication by
+$\prod_{i=1}^n[i]_q$, where $[i]_q=1+q+\dots+q^{i-1}$ (with $[1]_q=1$).
+For major index, Dey, Shankar and Sivasubramanian
+\cite[Theorem 1.2]{dss} enumerate permutations by first letter,
+descent number and major index. Our block count isolates the terms
+of highest degree in $n$ and gives uniform estimates for the tails.
+
+\section{Fixed inversion number}
+\begin{theorem}[Conjecture 5.1]\label{thm:inv}
+For $0\le k<n$, the mean first letter at inversion number $k$ is
+$M(n+1,k)/M(n,k)$.
+\end{theorem}
+\begin{proof}
+Deleting first letter $j$ and replacing the remaining letters by their ranks
+removes exactly $j-1$ inversions. The number of permutations with that first
+letter is $M(n-1,k-j+1)$, so the first-letter sum is
+$\sum_{t=0}^{k}(t+1)M(n-1,k-t)$, where $t=j-1$.
+Write $[q^k]$ for coefficient extraction in the indeterminate $q$. The same deletion recurrence gives
+$\sum_{u\ge0}M(r,u)q^u=\prod_{i=1}^{r}[i]_q$. In degrees $t\le k<n$ the
+coefficient of $q^t$ in $[n]_q[n+1]_q$ is $t+1$, so the first-letter sum
+equals $M(n+1,k)$. Also $M(n,k)>0$ because first letter $k+1$ followed by
+the other letters in increasing order has $k$ inversions.
+\end{proof}
+
+\begin{corollary}\label{cor:inv-dist}
+For any nonempty inversion class in $S_n$ and $1\le j\le n$,
+\[
+\Prob(\pi(1)=j\mid\inv(\pi)=k)=\frac{M(n-1,k-j+1)}{M(n,k)}.
+\]
+At fixed $k>0$, $\E[\pi(1)\mid\inv(\pi)=k]=1+k/n+O_k(n^{-2})$.
+More generally, for fixed $0\le t\le k$ the probability of $\pi(1)=t+1$
+is asymptotic to $k!/(k-t)!\,n^{-t}$ as $n\to\infty$.
+\end{corollary}
+\begin{proof}
+The deletion count above holds without the restriction $k<n$.
+For $n\ge\max(1,k)$ the generating product gives
+\begin{equation}\label{eq:mahonian-polynomial}
+ M(n,k)=\sum_{d=0}^{k} a_d\binom{n+k-d-1}{k-d},\qquad
+ a_d=[q^d]\prod_{i\ge1}(1-q^i).
+\end{equation}
+This follows by dropping numerator factors of degree above $k$ and
+expanding $(1-q)^{-n}$. It is the coefficient formula of Earnest
+\cite{earnest} (his pentagonal-number form evaluates the $a_d$).
+In particular $M(n,k)=n^k/k!+O_k(n^{k-1})$. The quotient for
+$j=t+1$ gives the stated asymptotic. The excess of the mean over one
+is the sum of $t$ times these probabilities for $1\le t\le k$.
+The $t=1$ contribution is $k/n+O_k(n^{-2})$ and the rest are
+$O_k(n^{-2})$ by the polynomial formula.
+\end{proof}
+
+\section{Fixed major index}
+Fix $k>0$ and take $n\ge k$. For $S\subseteq[k]$ write
+$w(S)=\sum_{i\in S}i$. Let $C_k(n)$ count permutations of major index $k$
+and $W_k(n)$ sum their first letters. To count those with first letter
+greater than an integer $a\in[0,n]$, use an auxiliary count $B_T(n,a)$:
+the number with $\Des(\pi)\subseteq T$ and $\pi(1)>a$.
+For nonempty $T=\{t_1<\dots<t_\ell\}\subseteq[k]$ set $t_0=0$,
+$b_j=t_j-t_{j-1}$ and $s=t_\ell$. Cutting at $T$ gives increasing blocks
+of sizes $b_1,\dots,b_\ell,n-s$; the last may be empty. This is the
+descent-set count of \cite[Prop.~1.4.1]{stanley} with a first-block
+restriction. The first block is
+chosen from the $n-a$ letters above $a$; the successive blocks are then
+chosen from the unused letters. Thus
+\begin{equation}\label{eq:blocks}
+B_T(n,a)=\binom{n-a}{b_1}\prod_{j=2}^{\ell}\binom{n-t_{j-1}}{b_j},
+\qquad B_\varnothing(n,a)=\one_{\{a=0\}}.
+\end{equation}
+Each chosen block has a unique increasing order. An empty product is one,
+and a binomial with nonnegative upper entry smaller than its lower entry is
+zero. The cut at $n$ does not create a descent.
+
+\begin{theorem}[Conjecture 5.2]\label{thm:maj}
+For each $k>0$ there are monic $P_k,Q_k\in\mathbb Z[X]$ of degrees $k+1,k$,
+respectively, such that, for every $n\ge k$ with $C_k(n)>0$,
+\[
+\E[\pi(1)\mid\maj(\pi)=k]=\frac{P_k(n)}{(k+1)Q_k(n)},\qquad
+Q_k(n)=k!M(n,k).
+\]
+\end{theorem}
+\begin{proof}
+Let $H_k(n,a)$ count the permutations of major index $k$ with first letter
+greater than $a$. A descent set of weight $k$ is a subset of $[k]$.
+Inclusion--exclusion over subsets of each such set gives
+\begin{equation}\label{eq:sieve}
+H_k(n,a)=\sum_{\substack{S\subseteq[k]\\w(S)=k}}
+  \sum_{T\subseteq S}(-1)^{|S|-|T|}B_T(n,a).
+\end{equation}
+Indeed, a permutation with descent set $D\subseteq S$ has coefficient
+$\sum_{D\subseteq T\subseteq S}(-1)^{|S|-|T|}$, which is one for $D=S$
+and zero otherwise. This also covers $n=k$ when the candidate set $\{k\}$
+cannot be an actual descent set. The only empty classes for $n\ge k>0$
+occur at $(n,k)=(1,1),(2,2)$. For $n>k$ exchange
+positions $k,k+1$ of the identity. For $n=k\ge3$, the set
+$\{1,k-1\}$ has weight $k$ and is realizable, as is any prescribed
+descent set, by reversing the consecutive runs of positions joined
+by its descent edges in the identity.
+
+Now $C_k(n)=H_k(n,0)$ and $W_k(n)=\sum_{a=0}^{n-1}H_k(n,a)$, by counting
+one copy of each letter $j$ for each $0\le a<j$. The count contribution of
+a nonempty $T$ in \eqref{eq:sieve} is \eqref{eq:blocks} at $a=0$. The
+sum contribution replaces its first binomial by $\binom{n+1}{b_1+1}$,
+using $\sum_{u=1}^{n}\binom{u}{b_1}=\binom{n+1}{b_1+1}$ for $b_1\ge1$.
+Both contributions of $T=\varnothing$ are one.
+
+Interpret each binomial as a falling-factorial polynomial divided by the
+factorial of its lower entry. For nonempty $T$, the two contributions have
+degrees $s$ and $s+1$. Their factorial denominators divide $s!$ and
+$(s+1)!$, respectively, since the corresponding lower entries sum to
+$s$ and $s+1$. The sole pair with $s=k$ is $S=T=\{k\}$, with positive
+sign and contributions $\binom{n}{k}$ and $\binom{n+1}{k+1}$. All other
+terms have smaller degrees. It follows that $Q_k=k!C_k$ and
+$P_k=(k+1)!W_k$, interpreted as polynomials, are monic with integer
+coefficients. Dividing the weighted sum by the count proves the claim.
+\end{proof}
+
+There is also a direct connection to the descent polynomials
+$d(D;n)$ counting permutations with exact descent set $D$
+\cite[Proposition 2.1 and Theorems 2.2, 2.3, 4.1]{desc}.
+For $D\subseteq[n-1]$, the first-letter sum on this set is
+$d(\{i+1:i\in D\};n+1)$. Indeed, prepend a rank $r\le\pi(1)$,
+raising every old letter at least $r$ by one. The initial pair ascends
+and every descent shifts one step. Deleting the first rank and
+standardizing reverses the map. Summing over sets of weight $k$
+gives a second expression for $W_k$.
+
+The unreduced first-letter sums therefore have degrees $k$ for inversions
+and $k+1$ for major index. The degree estimates in the paragraph preceding
+Conjecture~5.1 in \cite[p.~20]{kagey} are one lower than these degrees.
+For example, at $k=1$ the two sums are $n$ and $(n^2+n-2)/2$.
+For inversions the sum of the excesses $\pi(1)-1$ has degree $k-1$
+when $k>0$, since it equals $M(n+1,k)-M(n,k)$ for $n>k$.
+
+\begin{example}[Kagey's four formulas]\label{ex:four}
+For $k=1,2,3,4$ the weight-$k$ descent sets are, respectively,
+$\{1\}$, $\{2\}$, $\{3\}$ and $\{1,2\}$, and $\{4\}$ and $\{1,3\}$.
+Substituting these sets in \eqref{eq:sieve} gives the following polynomials;
+the ratio $P_k/((k+1)Q_k)$ recovers \cite[eqs.~(5.3)--(5.6)]{kagey}
+where the class is nonempty.
+\[
+\begin{array}{c@{\quad}l@{\quad}l}
+\toprule
+k & P_k(n) & Q_k(n)\\
+\midrule
+1 & n^2+n-2 & n-1\\
+2 & n^3-n-6 & n^2-n-2\\
+3 & n^4+6n^3-13n^2-18n & n^3-7n\\
+4 & n^5+20n^4-45n^3-80n^2-16n & n^4+2n^3-13n^2-14n\\
+\bottomrule
+\end{array}
+\]
+\end{example}
+
+\begin{corollary}[First-letter distribution]\label{cor:beta}
+At fixed $k>0$, as $n\to\infty$ the first letter divided by $n$ converges
+in distribution to $\BetaDist(1,k)$, whose survival function on $[0,1]$ is
+$(1-x)^k$. The survival probabilities differ from this function by
+$O_k(n^{-1})$ uniformly on $[0,1]$.
+\end{corollary}
+\begin{proof}
+In \eqref{eq:sieve} the term $S=T=\{k\}$ is $\binom{n-a}{k}$ and every
+other nonempty term is $O_k(n^{k-1})$ uniformly in $0\le a\le n$, by
+\eqref{eq:blocks} and $s\le k-1$. The empty term is bounded by one.
+For $a=\lfloor nx\rfloor$ the binomial is
+$n^k(1-x)^k/k!+O_k(n^{k-1})$ uniformly, by expanding its falling
+factorial and using $|a-nx|<1$. Divide by
+$C_k(n)=n^k/k!+O_k(n^{k-1})$ to obtain the claimed bound.
+\end{proof}
+
+\section{When do two increasing blocks suffice?}
+For $1\le k<n$, write $A$ for the set of permutations obtained by
+listing a $k$-subset in increasing order followed by its complement
+in increasing order. Write $C$ for the class of major index $k$.
+Let $\delta_{n,k}$ denote the total variation distance (half the sum
+of absolute differences of point masses) between the uniform laws
+on $A$ and $C$.
+
+\begin{theorem}\label{cor:structure}
+Put $N=\binom nk$. Then
+\[
+ \delta_{n,k}=1-\frac{N-1}{\max\{N,M(n,k)\}},\qquad
+ \Prob(\Des(\pi)=\{k\}\mid\maj(\pi)=k)=\frac{N-1}{M(n,k)}.
+\]
+For $k/\sqrt n\to c\in[0,\infty]$ these quantities tend respectively
+to $1-e^{-c^2}$ and $e^{-c^2}$, with $e^{-\infty}=0$.
+For fixed $k=1,2$ the distance is $1/N$, and for fixed $k\ge3$ it is
+$k(k-2)/n+O_k(n^{-2})$.
+\end{theorem}
+\begin{proof}
+The only possible descent in $A$ is at $k$. Thus $A\cap C$ consists of
+all $N$ elements of $A$ except the identity. The common mass of two
+uniform laws is the intersection size divided by the larger cardinality,
+which proves both formulas since $|C|=M(n,k)$.
+
+By the inversion product, $M(n,k)$ counts tuples with sum $k$ and
+$0\le x_i<i$ for $1\le i\le n$. Without the upper bounds there are
+$L=\binom{n+k-1}{k}$ tuples. For $i\le k$, subtracting $i$ from $x_i$
+shows that the fraction violating the $i$th bound is
+$\prod_{j=0}^{i-1}(k-j)/(n+k-1-j)\le(k/(n+k-1))^i$.
+Larger indices cannot violate their bounds. The union bound therefore
+gives $0\le1-M(n,k)/L\le k/(n-1)$.
+For $k=O(\sqrt n)$, Taylor expansion uniformly for $0\le j<k$ gives
+\[
+ \log(L/N)=\sum_{j=0}^{k-1}\log\frac{1+j/n}{1-j/n}
+ =\frac{k(k-1)}n+O(k^4/n^3).
+\]
+Consequently $M(n,k)/N\to e^{c^2}$ for finite $c$.
+When $k/\sqrt n\to\infty$, count just the tuples with one entry 2
+(at any index from 3 to $n$) and $k-2$ ones at other indices above 1.
+Then
+\[
+ M(n,k)/N\ \ge\ (n-2)\binom{n-2}{k-2}\bigg/\binom nk
+ =\frac{(n-2)k(k-1)}{n(n-1)}\longrightarrow\infty .
+\]
+Since $N\ge n$, both limits follow.
+
+For $k=1,2$ the sole possible descent set is $\{k\}$.
+For fixed $k\ge3$, equation~\eqref{eq:mahonian-polynomial} gives
+$k!M(n,k)=n^k+(\binom k2-k)n^{k-1}+O_k(n^{k-2})$
+from $a_0=1$, $a_1=-1$. In $k!N$ the second coefficient is
+$-\binom k2$. Hence $M(n,k)/N=1+k(k-2)/n+O_k(n^{-2})$,
+which gives the stated expansion.
+\end{proof}
+
+\section{The coefficient triangle}
+
+\begin{corollary}[Coefficients of the Mahonian polynomial]\label{cor:diagonal}
+Write $Q_k(X)=k!M(X,k)$ for the polynomial of
+\eqref{eq:mahonian-polynomial}, including $Q_0=1$.
+For each $m\ge0$, $[X^{k-m}]Q_k(X)$ is a polynomial in $k$ for $k\ge m$,
+of degree $2m$ with leading coefficient $1/(2^m m!)$.
+This proves the diagonal conjecture for Kagey's related coefficient
+triangle in OEIS A342645 \cite{oeis342645}.
+\end{corollary}
+\begin{proof}
+Let $e_r(k)$ be the elementary symmetric polynomial of degree $r$ in
+$0,1,\ldots,k-1$, with $e_0(k)=1$. For $r>0$ the difference
+$e_r(k+1)-e_r(k)=k e_{r-1}(k)$ shows inductively, by summing a polynomial,
+that $e_r(k)$ is polynomial in $k$ of degree $2r$ with leading
+coefficient $1/(2^r r!)$. Equation~\eqref{eq:mahonian-polynomial} gives
+\[
+[X^{k-m}]Q_k(X)=\sum_{d=0}^{m} a_d\frac{k!}{(k-d)!}e_{m-d}(k-d).
+\]
+Indeed $r!\binom{X+r-1}{r}=\prod_{i=0}^{r-1}(X+i)$ for $r\ge0$.
+The term $d=0$ has degree $2m$ and the asserted leading coefficient.
+Every term $d>0$ has degree at most $2m-d$.
+
+To identify the leading coefficient with the ratio specified in A342645,
+recall the N\o rlund polynomials defined by
+$B_m^{(z)}/m!=[t^m](t/(e^t-1))^z$.
+The logarithm of the series $t/(e^t-1)$ starts with $-t/2$, so
+$[z^m]B_m^{(z)}/m!=(-1/2)^m/m!$.
+By the denominator formula of Luschny in A053657 \cite{oeisratio},
+$D=\mathrm{A053657}(m+1)$ is the least positive denominator clearing
+$B_m^{(z)}/m!$. Its leading coefficient forces $2^m m!\mid D$.
+Thus $B_m^{(z)}$ has denominator $D/m!$ and the same numerator
+in lowest terms. By A290030 this numerator has leading coefficient
+$\mathrm{A290030}(m)$. Taking absolute values gives the claimed ratio.
+For $m=0,1,2,3$, using $a_0=1$, $a_1=a_2=-1$, $a_3=0$ in the
+coefficient sum gives precisely the four polynomials in A342645:
+\[
+\begin{array}{c@{\quad}l}
+0&1\\
+1&(k^2-3k)/2\\
+2&(3k^4-22k^3+21k^2-2k)/24\\
+3&(k^6-13k^5+37k^4+13k^3-134k^2+96k)/48.
+\end{array}
+\]
+Their identities can also be checked by the displayed coefficient sum
+at $2m+1$ distinct integers $k\ge m$, since both sides have degree at
+most $2m$.
+\end{proof}
+
+\subsection*{Verification scope}
+The following Lean declarations cover the two quotients:
+\begin{itemize}
+\item \href{https://github.com/the-omega-institute/trureturing/blob/0aacdc2f6f60bee6af4900526992a3611b700d32/D5/S3/Combinatorics/Permutation/KageyInversionFirstLetter.lean}{\texttt{KageyInversionFirstLetter.result}} proves Theorem~\ref{thm:inv}'s equality.
+\item \href{https://github.com/the-omega-institute/trureturing/blob/0aacdc2f6f60bee6af4900526992a3611b700d32/D5/S1/Words/Permutations/KageyMajorIndexFirstLetter.lean}{\texttt{KageyMajorIndexFirstLetter.result}} proves Theorem~\ref{thm:maj}'s monic rational-polynomial quotient on its nonempty conditioning classes.
+\end{itemize}
+The integral normalization, the explicit polynomials, the threshold counts,
+the inversion distribution and its asymptotics, the two-block limits,
+the beta limit and the coefficient result are established by the written
+arguments. The accompanying program compares counts with all permutations
+through length eight and checks the two tables by polynomial interpolation.
+
+\begin{thebibliography}{10}
+\raggedright
+\bibitem{go} Alexander Gnedin and Grigori Olshanski.
+$q$-exchangeability via quasi-invariance.
+\href{https://arxiv.org/abs/0907.3275v1}{arXiv:0907.3275v1} (2009), pp.~7--8.
+\bibitem{bfk} Niclas Boehmer, Piotr Faliszewski and Sonja Kraiczy.
+Properties of the Mallows model depending on the number of alternatives:
+a warning for an experimentalist.
+\href{https://proceedings.mlr.press/v202/boehmer23b.html}{PMLR 202} (2023), PDF p.~6.
+\bibitem{desc} Alexander Diaz-Lopez, Pamela E. Harris, Erik Insko,
+Mohamed Omar and Bruce E. Sagan. Descent polynomials.
+\href{https://arxiv.org/abs/1710.11033v2}{arXiv:1710.11033v2} (2017), pp.~4, 11.
+\bibitem{dss} Hiranya Kishore Dey, Umesh Shankar and Sivaramakrishnan
+Sivasubramanian. A descent-excedance correspondence in colored permutation groups.
+\href{https://doi.org/10.54550/ECA2025V5S3R24}{Enumerative Combinatorics and Applications
+5:3 (2025), S2R24}, p.~2.
+\bibitem{earnest} Mike Earnest. Answer to Peter Kagey's question on the
+Mahonian polynomial, 17 March 2021. Mathematics Stack Exchange,
+\href{https://math.stackexchange.com/a/4065913}{answer 4065913}.
+\bibitem{oeis342645} Peter Kagey. OEIS A342645, 17 March 2021,
+revision 25 (12 August 2022), coefficient triangle for Mahonian polynomials.
+\url{https://oeis.org/A342645}.
+\bibitem{oeisratio} OEIS A290030, leading coefficients of numerators of
+N\o rlund polynomials, and A053657, normalization denominators.
+\url{https://oeis.org/A290030}, \url{https://oeis.org/A053657}.
+\bibitem{conger} Mark Conger. A refinement of the Eulerian numbers, and
+the joint distribution of $\pi(1)$ and $\mathrm{Des}(\pi)$ in $S_n$.
+\emph{Ars Combinatoria} 95 (2010); \href{https://arxiv.org/abs/math/0508112v1}{arXiv:math/0508112v1}.
+\bibitem{kagey} Peter Kagey. Expected value of letters of permutations with
+a given number of $k$-cycles. \href{https://arxiv.org/abs/2112.05281v1}{arXiv:2112.05281v1},
+2021.
+\bibitem{stanley} Richard P. Stanley. \emph{Enumerative Combinatorics},
+vol.~1, 2nd ed., Cambridge University Press, 2012.
+\href{https://math.mit.edu/~rstan/ec/ec1.pdf}{Author's edition}.
+\end{thebibliography}
+
+\noindent\small This work is licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}
+

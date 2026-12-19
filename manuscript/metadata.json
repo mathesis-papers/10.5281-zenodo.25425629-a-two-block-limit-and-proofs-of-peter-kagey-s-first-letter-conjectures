@@ -1,0 +1,24 @@
+{
+  "id": "kagey-2021-first-letter-expectation-conjectures-5-1-5-2",
+  "revision": 1,
+  "problem_ids": [
+    "kagey-2021-first-letter-expectation-conjectures-5-1-5-2",
+    "kagey-2021-inversion-first-letter-conjecture-5-1"
+  ],
+  "topic": "Conditional first-letter expectations at fixed inversion number or major index",
+  "title": "A two-block limit and proofs of Peter Kagey's first-letter conjectures",
+  "creators": [
+    {
+      "name": "Haobo Ma",
+      "affiliation": "ChronoAI Pte Ltd, Singapore"
+    },
+    {
+      "name": "Wenlin Zhang",
+      "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"
+    }
+  ],
+  "abstract": "By deleting a letter and counting increasing blocks, we prove Peter Kagey's Conjectures 5.1 and 5.2 (arXiv:2112.05281v1, 2021, Section 5.2, p. 20) on the mean first letter at fixed inversion number or major index, whenever the conditioning class is nonempty. At fixed positive major index k, the scaled first letter tends to a Beta(1,k) law. For the whole permutation we give a sharp comparison with a uniform k-subset followed by its complement, each in increasing order. If 1 ≤ k<n and k/sqrt(n) → c, the total variation distance tends to 1-e^{-c^2}, with limit one for c=∞. We also prove Kagey's conjectures on the diagonals of the Mahonian coefficient triangle.",
+  "summary": "The pinned Lean declarations establish the inversion mean and the monic rational-polynomial form of the major-index mean. Written proofs give integral coefficients, both first-letter laws, a sharp transition for the two-block approximation at major index of order sqrt(n), and all coefficient diagonals of OEIS A342645. Exact enumeration through length eight checks the finite identities.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/0aacdc2f6f60bee6af4900526992a3611b700d32/D5/S1/Words/Permutations/KageyMajorIndexFirstLetter.lean"
+}

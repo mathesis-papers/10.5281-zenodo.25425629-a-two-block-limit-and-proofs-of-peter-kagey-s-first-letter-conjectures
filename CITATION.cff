@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it."
+title: "A two-block limit and proofs of Peter Kagey's first-letter conjectures"
+authors:
+  - name: "Haobo Ma"
+  - name: "Wenlin Zhang"
+date-released: "2026-12-19"
+version: "1"
+url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/kagey-2021-first-letter-expectation-conjectures-5-1-5-2?version=1"
+license: "CC-BY-4.0"
